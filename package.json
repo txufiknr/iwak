@@ -25,7 +25,7 @@
     "dev": "vite --config vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "vite build --config vite.lib.config.ts && tsc --emitDeclarationOnly --outDir dist/types",
+    "build": "vite build --config vite.lib.config.ts && tsc --declaration --emitDeclarationOnly --outDir dist/types",
     "prepare": "npm run build"
   },
   "devDependencies": {

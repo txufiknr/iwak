@@ -301,7 +301,7 @@ export class WaterRipples {
       this.backgroundImageWidth = image.naturalWidth;
       this.backgroundImageHeight = image.naturalHeight;
 
-    this.gl =
+      this.gl =
       (this.canvas.getContext("webgl", {
         alpha: false,
         antialias: false,
@@ -312,26 +312,26 @@ export class WaterRipples {
       }) as WebGLRenderingContext | null) ??
       (this.canvas.getContext("experimental-webgl") as WebGLRenderingContext | null);
 
-    if (!this.gl) {
-      throw new Error("WaterRipples requires WebGL 1.0. WebGL is unavailable in this browser.");
+      if (!this.gl) {
+        throw new Error("WaterRipples requires WebGL 1.0. WebGL is unavailable in this browser.");
+      }
+
+      if (!this.gl.getExtension("OES_texture_float")) {
+        throw new Error("WaterRipples requires the WebGL OES_texture_float extension.");
+      }
+      if (!this.gl.getExtension("OES_texture_float_linear")) {
+        throw new Error("WaterRipples requires the WebGL OES_texture_float_linear extension.");
     }
 
-    if (!this.gl.getExtension("OES_texture_float")) {
-      throw new Error("WaterRipples requires the WebGL OES_texture_float extension.");
-    }
-    if (!this.gl.getExtension("OES_texture_float_linear")) {
-      throw new Error("WaterRipples requires the WebGL OES_texture_float_linear extension.");
-    }
-
-    this.initializeSimulationTextures();
-    this.initializePrograms();
-    this.initializeBackgroundTexture(image);
-    this.applyElementStyles();
-    this.element.append(this.canvas);
-    this.setupResizeHandling();
-    this.setupPointerHandling();
-    this.updateSize();
-    this.startAnimation();
+      this.initializeSimulationTextures();
+      this.initializePrograms();
+      this.initializeBackgroundTexture(image);
+      this.applyElementStyles();
+      this.element.append(this.canvas);
+      this.setupResizeHandling();
+      this.setupPointerHandling();
+      this.updateSize();
+      this.startAnimation();
       this.startAmbientRipples();
 
       return this;
@@ -649,7 +649,7 @@ export class WaterRipples {
   }
 
   private requireGL(): WebGLRenderingContext {
-    if (!this.gl) throw new Error("The WebGL context is not initialized.");
+      if (!this.gl) throw new Error("The WebGL context is not initialized.");
     return this.gl;
   }
 
@@ -824,7 +824,7 @@ export class WaterRipples {
     this.assertNotDestroyed();
     if (this.running) return;
     this.running = true;
-    this.startAnimation();
+      this.startAnimation();
     this.startAmbientRipples();
   }
 

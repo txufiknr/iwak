@@ -16,6 +16,8 @@ function resolveSize(value: string, containerSize: number, imageSize: number): n
 }
 
 function resolvePosition(value: string, remainingSpace: number): number {
+  if (remainingSpace === 0) return 0;
+
   const normalized = value.trim().toLowerCase();
 
   if (normalized === "left" || normalized === "top") return 0;

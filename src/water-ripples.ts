@@ -195,7 +195,7 @@ export class WaterRipples {
   readonly canvas: HTMLCanvasElement;
   readonly ready: Promise<this>;
 
-  private readonly win: Window;
+  private readonly win: Window & typeof globalThis;
   private readonly originalStyles: OriginalStyles;
   private readonly backgroundSize: string;
   private readonly backgroundPosition: string;
@@ -253,7 +253,7 @@ export class WaterRipples {
     }
 
     this.element = element;
-    this.win = element.ownerDocument.defaultView ?? window;
+    this.win = (element.ownerDocument.defaultView ?? window) as Window & typeof globalThis;
     this.options = normalizeOptions(options);
     this.textureDelta = new Float32Array([
       1 / this.options.resolution,
@@ -295,8 +295,11 @@ export class WaterRipples {
   }
 
   private async initialize(): Promise<this> {
-    const image = await this.loadImage();
-    this.assertNotDestroyed();
+    try {
+      const image = await this.loadImage();
+      this.assertNotDestroyed();
+      this.backgroundImageWidth = image.naturalWidth;
+      this.backgroundImageHeight = image.naturalHeight;
 
     this.gl =
       (this.canvas.getContext("webgl", {
@@ -329,9 +332,13 @@ export class WaterRipples {
     this.setupPointerHandling();
     this.updateSize();
     this.startAnimation();
-    this.startAmbientRipples();
+      this.startAmbientRipples();
 
-    return this;
+      return this;
+    } catch (error) {
+      this.destroy();
+      throw error;
+    }
   }
 
   private loadImage(): Promise<HTMLImageElement> {
@@ -633,14 +640,12 @@ export class WaterRipples {
     };
   }
 
+  private canSimulate(): boolean {
+    return !this.destroyed && this.visible && this.running && this.gl !== null;
+  }
+
   private canInteract(): boolean {
-    return (
-      !this.destroyed &&
-      this.visible &&
-      this.running &&
-      this.options.interactive &&
-      this.gl !== null
-    );
+    return this.canSimulate() && this.options.interactive;
   }
 
   private requireGL(): WebGLRenderingContext {
@@ -677,7 +682,7 @@ export class WaterRipples {
 
   private startAmbientRipples(): void {
     this.stopAmbientRipples();
-    if (!this.options.autoRipples || !this.running || this.destroyed) return;
+    if (!this.options.autoRipples || !this.running || !this.visible || this.destroyed) return;
 
     this.autoIntervalId = this.win.setInterval(
       () => this.injectAmbientSweep(),
@@ -698,7 +703,7 @@ export class WaterRipples {
 
   private injectAmbientSweep(): void {
     const auto = this.options.autoRipples;
-    if (!auto || !this.canInteract() || this.width <= 0 || this.height <= 0) return;
+    if (!auto || !this.canSimulate() || this.width <= 0 || this.height <= 0) return;
 
     if (!this.ambientSeeded) {
       this.ambientPoint = { x: this.width / 2, y: this.height / 2 };

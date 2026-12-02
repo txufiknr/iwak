@@ -25,7 +25,7 @@ export interface WaterRipplesOptions {
   /** Enable pointer movement and pointer press interaction. */
   interactive?: boolean;
   /** Explicit background image URL. When omitted, a url() is read from computed background-image. */
-  imageUrl?: string;
+  imageUrl?: string | undefined;
   /** Image CORS mode. Use null to leave the crossOrigin attribute unset. */
   crossOrigin?: CrossOriginMode;
   /** Maximum device-pixel ratio used for the visible canvas. */

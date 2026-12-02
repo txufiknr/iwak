@@ -13,8 +13,8 @@ describe("calculateBackgroundRect", () => {
 
   it("covers the container and centers the cropped image", () => {
     expect(calculateBackgroundRect("cover", "50% 50%", 400, 300, 800, 800)).toEqual({
-      x: -50,
-      y: 0,
+      x: 0,
+      y: -50,
       width: 400,
       height: 400,
     });

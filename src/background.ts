@@ -25,7 +25,8 @@ function resolvePosition(value: string, remainingSpace: number): number {
   if (normalized === "right" || normalized === "bottom") return remainingSpace;
 
   if (normalized.endsWith("%")) {
-    return (remainingSpace * Number.parseFloat(normalized)) / 100;
+    const percentage = Number.parseFloat(normalized);
+    return percentage === 0 ? 0 : (remainingSpace * percentage) / 100;
   }
 
   const parsed = Number.parseFloat(normalized);

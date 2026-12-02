@@ -302,15 +302,15 @@ export class WaterRipples {
       this.backgroundImageHeight = image.naturalHeight;
 
       this.gl =
-      (this.canvas.getContext("webgl", {
-        alpha: false,
-        antialias: false,
-        depth: false,
-        stencil: false,
-        premultipliedAlpha: false,
-        powerPreference: "low-power",
-      }) as WebGLRenderingContext | null) ??
-      (this.canvas.getContext("experimental-webgl") as WebGLRenderingContext | null);
+        (this.canvas.getContext("webgl", {
+          alpha: false,
+          antialias: false,
+          depth: false,
+          stencil: false,
+          premultipliedAlpha: false,
+          powerPreference: "low-power",
+        }) as WebGLRenderingContext | null) ??
+        (this.canvas.getContext("experimental-webgl") as WebGLRenderingContext | null);
 
       if (!this.gl) {
         throw new Error("WaterRipples requires WebGL 1.0. WebGL is unavailable in this browser.");
@@ -321,7 +321,7 @@ export class WaterRipples {
       }
       if (!this.gl.getExtension("OES_texture_float_linear")) {
         throw new Error("WaterRipples requires the WebGL OES_texture_float_linear extension.");
-    }
+      }
 
       this.initializeSimulationTextures();
       this.initializePrograms();

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c7384"/>
+      <stop offset=".42" stop-color="#15586e"/>
+      <stop offset="1" stop-color="#092b45"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="18%" r="70%">
+      <stop offset="0" stop-color="#8bd9d0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#8bd9d0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="110" height="110" patternUnits="userSpaceOnUse">
+      <path d="M0 24 Q24 16 52 25 T110 23 M-10 75 Q17 66 44 75 T105 73" fill="none" stroke="#b2e9df" stroke-opacity=".13" stroke-width="2"/>
+      <circle cx="18" cy="48" r="2" fill="#d5fff4" fill-opacity=".2"/>
+      <circle cx="82" cy="92" r="1.5" fill="#d5fff4" fill-opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#water)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <path d="M0 180 C260 100 390 270 650 190 S1080 70 1600 180 M-30 540 C260 430 440 610 740 510 S1220 410 1640 520 M-20 820 C300 730 460 880 790 790 S1300 700 1640 800" fill="none" stroke="#b5eee6" stroke-opacity=".18" stroke-width="32"/>
+  <path d="M0 180 C260 100 390 270 650 190 S1080 70 1600 180 M-30 540 C260 430 440 610 740 510 S1220 410 1640 520 M-20 820 C300 730 460 880 790 790 S1300 700 1640 800" fill="none" stroke="#d5fff4" stroke-opacity=".12" stroke-width="3"/>
+  <rect width="1600" height="1000" fill="url(#grain)"/>
+</svg>

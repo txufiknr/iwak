@@ -1,0 +1,36 @@
+{
+  "name": "@txufiknr/water-ripples",
+  "version": "0.1.0",
+  "private": false,
+  "description": "A framework-agnostic WebGL water ripple effect in TypeScript.",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "types": "./dist/types/index.d.ts",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build --config vite.lib.config.ts && tsc --emitDeclarationOnly --outDir dist/types",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.5"
+  }
+}

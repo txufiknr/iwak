@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071b2a" />
+    <title>Water Ripples — TypeScript demo</title>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <span class="eyebrow">A little experiment from 2015, rebuilt for the modern web</span>
+        <h1>Make the surface come alive.</h1>
+        <p>Move your pointer across the water, tap to make a stronger splash, or let the ambient current create ripples on its own.</p>
+      </header>
+
+      <section class="water" aria-label="Interactive water surface">
+        <div class="water__light"></div>
+        <div class="water__content">
+          <span class="water__label">IWAK / WATER STUDY</span>
+          <h2>Quiet water.<br /><em>Restless details.</em></h2>
+          <p>Move · Touch · Explore</p>
+        </div>
+      </section>
+
+      <footer class="controls">
+        <span id="status" role="status">Loading WebGL simulation…</span>
+        <button id="toggle-ambient" type="button" disabled>Pause ambient ripples</button>
+        <button id="make-drop" type="button" disabled>Make a splash</button>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -46,7 +46,7 @@ export interface ResolvedWaterRipplesOptions {
   dropRadius: number;
   perturbance: number;
   interactive: boolean;
-  imageUrl?: string;
+  imageUrl: string | undefined;
   crossOrigin: CrossOriginMode;
   maxPixelRatio: number;
   autoRipples: false | AutoRippleOptions;
